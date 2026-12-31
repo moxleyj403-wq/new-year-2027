@@ -266,9 +266,7 @@ body.greet .title{filter:drop-shadow(0 3px 5px rgba(20,6,46,.55)) drop-shadow(0 
   .hero{width:clamp(116px,20vh,160px)}
   .subtitle{margin-top:4px}
 }
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-}
+/* 始终保留完整动态烟花与动画，不被省电/减弱动态系统设置冻结 */
 
 /* ===== 高定升级版视觉强化（深蓝星幕 + 湖面倒影 + 磨砂鎏金控件 + 2027 运势签） ===== */
 #app{background:#060a1e}
@@ -526,9 +524,9 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important;filt
 (function(){
   'use strict';
   /* ============ 参数 ============ */
-  var qs=new URLSearchParams(location.search);
+  var qs={get:function(k){try{return new URLSearchParams(location.search).get(k);}catch(e){var m=new RegExp('[?&]'+k+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1]):null;}}};
   var USER_NAME=((qs.get('name')||'').trim().slice(0,8))||'';
-  var REDUCE=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var REDUCE=false;
 
   var app=document.getElementById('app');
   var countNum=document.getElementById('countNum');
@@ -1538,7 +1536,7 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important;filt
           if(Math.random()<.38) later(function(){ if(fwOn && faces.length===0) launchAuto(); }, 300);
           if(Math.random()<.42) launchShuttle();
         }
-        fwSpawn=760+Math.random()*560;
+        fwSpawn=1100+Math.random()*850;
       }
     }
     drawFireworksFrame(ts,dt);
@@ -1549,7 +1547,7 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important;filt
   function startFireworks(token){
     document.body.classList.remove('fw-extra');
     fwOn=true; fwToken=token;
-    fwLast=performance.now(); fwSpawn=0; fwStopAt=fwLast+3400;
+    fwLast=performance.now(); fwSpawn=1200; fwStopAt=1e15;
     fparts=[]; rockets=[]; faces=[]; document.body.classList.remove('nwface'); cursorSparks=[]; fwLines=[];
     fwPalIdx=0;
     // 开场三发：第一发奶蛙、第二发随机、第三发奶蛙，之后自动续放
@@ -1561,7 +1559,7 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important;filt
     later(function(){ if(token===seqToken && fwOn) launchRocket({x:W*.72, ty:H*.25, shape:pickShape(), vy:-10.0*sc}); }, 400);
     later(function(){ if(token===seqToken && fwOn) launchRocket({x:W*.50, ty:H*.22, shape:'s67', scale:.92, vy:-11.2*sc}); }, 880);
     later(function(){ if(token===seqToken && fwOn) launchShuttle(); }, 1350);
-    later(function(){ if(token===seqToken && fwOn && fparts.length===0 && rockets.length===0 && faces.length===0) finishFireworks(); },18000);
+    /* 烟花持续常驻夜空，永不熄灭成静态图 */
     kickFwLoop();
   }
 
@@ -2228,7 +2226,19 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important;filt
     clearTimeout(window.__rz);
     window.__rz=setTimeout(resizeAll,180);
   });
-  startShow();
+  // 等城堡底图就绪后再开始 3-2-1 倒数（最长等 1.2s），避免弱网加载时错失倒数与开场烟花
+  (function bootWhenReady(){
+    var started=false;
+    function go(){ if(started) return; started=true; startShow(); }
+    var bgImg=document.querySelector('.world img.bg');
+    if(bgImg && !bgImg.complete){
+      bgImg.addEventListener('load',go,{once:true});
+      bgImg.addEventListener('error',go,{once:true});
+      setTimeout(go,1200);
+    }else{
+      go();
+    }
+  })();
 })();
 </script>
 </body>
