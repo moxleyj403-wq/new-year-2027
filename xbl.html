@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>2027 乡巴佬们新年快乐 · 跨年烟花</title>
-<meta name="description" content="2027 跨年倒计时 · 乡巴佬们集合看烟花、抽 2027 暴富签、放飞心愿天灯">
+<meta name="description" content="2027 跨年倒计时 · 乡巴佬们集合看烟花、巴西 6-7 彩蛋与 2027 暴富签">
 
 <style>
 :root{
@@ -341,6 +341,40 @@ body.nwface canvas#refl{opacity:.25}
 #fAgain{border:1px solid rgba(255,244,220,.75);background:linear-gradient(135deg,#fae4b8,#e6b876);color:#1f160c;box-shadow:0 8px 22px rgba(236,184,110,.3)}
 
 @media (max-aspect-ratio:1/1){.bg{object-position:50% 72%}}
+
+/* ===== 2026->2027 巴西 6-7 (Six-Seven) 互动彩蛋样式 ===== */
+.orn{cursor:pointer;pointer-events:auto;transition:transform .2s}
+.orn:active{transform:scale(.95)}
+.orn .m6,.orn .m7{display:inline-block;font-weight:800;color:#ffe694;transition:color .25s,text-shadow .25s}
+body.mode67 .orn .m6{color:#4cff9a;text-shadow:0 0 14px rgba(0,235,120,.95),0 0 28px rgba(255,215,0,.6);animation:bob6 .52s ease-in-out infinite}
+body.mode67 .orn .m7{color:#ffe03b;text-shadow:0 0 14px rgba(255,215,0,.95),0 0 28px rgba(0,235,120,.6);animation:bob7 .52s ease-in-out infinite}
+@keyframes bob6{0%,100%{transform:translateY(-6px) rotate(-6deg) scale(1.16)}50%{transform:translateY(6px) rotate(4deg) scale(1.02)}}
+@keyframes bob7{0%,100%{transform:translateY(6px) rotate(6deg) scale(1.02)}50%{transform:translateY(-6px) rotate(-4deg) scale(1.16)}}
+
+/* 巴西 6-7 标志性“天平双手上下交替摆动”同步到左右奶蛙小队 */
+body.mode67 .flank.l{animation:seesawL .46s ease-in-out infinite !important}
+body.mode67 .flank.r{animation:seesawR .46s ease-in-out infinite !important}
+body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important;filter:drop-shadow(0 10px 26px rgba(0,210,110,.55)) drop-shadow(0 0 38px rgba(255,215,0,.7))}
+@keyframes seesawL{0%,100%{transform:translateY(calc(-50% - 18px)) rotate(-10deg) scale(1.06)}50%{transform:translateY(calc(-50% + 12px)) rotate(5deg) scale(.97)}}
+@keyframes seesawR{0%,100%{transform:translateY(calc(-50% + 12px)) rotate(-5deg) scale(.97)}50%{transform:translateY(calc(-50% - 18px)) rotate(10deg) scale(1.06)}}
+
+/* 6-7 按钮激活态（巴西桑巴金绿流光） */
+.tool-btn.s67-on{background:linear-gradient(135deg,rgba(0,196,98,.52),rgba(255,204,0,.52));border-color:#ffe86e;color:#fffef0;
+  box-shadow:0 0 18px rgba(0,224,116,.55),0 0 28px rgba(255,212,0,.42);animation:pulse67 .85s ease-in-out infinite alternate}
+@keyframes pulse67{from{box-shadow:0 0 12px rgba(0,224,116,.5)}to{box-shadow:0 0 24px rgba(255,215,0,.85),0 0 36px rgba(0,224,116,.55)}}
+
+/* 6-7 标志性手势漂浮徽章（轻量不挡视野） */
+.badge67{position:fixed;left:50%;top:50%;z-index:13;pointer-events:none;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:14px;padding:8px 20px;border-radius:999px;
+  background:rgba(8,22,42,.72);border:1px solid rgba(255,220,86,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 36px rgba(0,0,0,.45),0 0 26px rgba(0,224,116,.35);
+  font-family:var(--num);font-weight:900;font-size:clamp(22px,4.2vw,34px);letter-spacing:.08em;color:#fff8d6;
+  animation:pop67 1.65s cubic-bezier(.16,.9,.28,1) forwards}
+.badge67 .b6{color:#4cff9a;display:inline-block;animation:bob6 .42s ease-in-out infinite}
+.badge67 .b7{color:#ffe03b;display:inline-block;animation:bob7 .42s ease-in-out infinite}
+.badge67 .sub{font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.18em;color:rgba(255,244,210,.88)}
+@keyframes pop67{0%{opacity:0;transform:translate(-50%,-36%) scale(.65)}16%{opacity:1;transform:translate(-50%,-54%) scale(1.04)}78%{opacity:1;transform:translate(-50%,-62%) scale(1)}100%{opacity:0;transform:translate(-50%,-78%) scale(.96)}}
+
 </style>
 </head>
 <body>
@@ -361,7 +395,7 @@ body.nwface canvas#refl{opacity:.25}
 
   <main class="stage">
     <header class="head">
-      <div class="orn"><span>2026</span><i>✦</i><span>2027</span></div>
+      <div class="orn" title="点一下触发 2026→2027 6-7 彩蛋"><span>202<b class="m6">6</b></span><i>✦</i><span>202<b class="m7">7</b></span></div>
       <h1 class="title grad">2027</h1>
       <div class="subtitle">跨年倒计时</div>
     </header>
@@ -402,7 +436,7 @@ body.nwface canvas#refl{opacity:.25}
         <img class="flank r" src="assets/hero_right.png" alt="">
         <img class="hero-img" src="assets/hero_heart.png" alt="奶蛙捧爱心">
       </div>
-      <div class="hint" id="hint">拖动旋转城堡 · 点底部奶蛙放烟花 · 轻触夜空点孔明灯</div>
+      <div class="hint" id="hint">拖动旋转城堡 · 点底部奶蛙放烟花 · 点 6-7 触发巴西彩蛋</div>
     </div>
   </main>
   <div id="nwVeil"></div>
@@ -464,6 +498,10 @@ body.nwface canvas#refl{opacity:.25}
     </button>
     <button class="tool-btn" id="btnPen" type="button" aria-label="极光笔" aria-pressed="false" title="极光笔">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c2.4-.4 4.3-1.4 5.8-3"/><path d="M9.4 17.4 19 7.8a1.8 1.8 0 0 0-2.6-2.6L6.8 14.8l-1.2 4.4 3.8-1.8Z"/><path d="M15 6.6l2.4 2.4"/></svg>
+    </button>
+    <button class="tool-btn" id="btn67" type="button" aria-label="巴西 6-7 彩蛋" aria-pressed="false" title="2026→2027 巴西 6-7 彩蛋">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5h5.5M5 10.5c0-1.5 1.1-2.5 2.75-2.5s2.75 1 2.75 2.5M6.2 14.5l1.55 1.6 1.55-1.6"/><path d="M13.5 13.5H19M13.5 13.5c0 1.5 1.1 2.5 2.75 2.5s2.75-1 2.75-2.5M14.7 9.5l1.55-1.6 1.55 1.6"/></svg>
+      <span>6-7</span>
     </button>
     <button class="tool-btn" id="btnFunky" type="button" aria-label="抽象模式" aria-pressed="false" title="抽象模式">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M7.6 10.2c.7-1 1.9-1 2.6 0M13.8 10.2c.7-1 1.9-1 2.6 0"/><path d="M7.4 14.6c1.3 2.1 3.2 3.1 4.6 3.1s3.3-1 4.6-3.1"/><path d="M18.5 4.2l1.2 2.2-2.4.5"/></svg>
@@ -773,7 +811,7 @@ body.nwface canvas#refl{opacity:.25}
     if(seqRaf) cancelAnimationFrame(seqRaf); seqRaf=0;
     fwOn=false; fparts=[]; rockets=[]; faces=[]; document.body.classList.remove('nwface'); cursorSparks=[]; fwLines=[];
     fc.clearRect(0,0,W,H); rc.clearRect(0,0,W,H);
-    document.body.classList.remove('fw','greet','grabbing','fw-extra','counting');
+    document.body.classList.remove('fw','greet','grabbing','fw-extra','counting','mode67');
     castleDrag.down=false;
     castleVel=0;
     fwStopAt=0;
@@ -890,7 +928,12 @@ body.nwface canvas#refl{opacity:.25}
       ['#ff6b8b','#ffd166','#7ef0c0','#6cc8ff','#c79bff'],
       ['#ff8fa3','#ffe08a','#9ff3cf','#8fd8ff','#d9b3ff'],
       ['#ffa26b','#fff0a8','#8ff0e0','#9db8ff','#ff9de0']],
-      dot:['#ff6b8b','#ffd166','#6cc8ff'],sparks:['255,150,170','255,225,140','150,240,210','130,200,255','205,160,255'],rocket:['#ffd166','#6cc8ff'],shuttle:['#ffe6bf','#cfe6ff']}
+      dot:['#ff6b8b','#ffd166','#6cc8ff'],sparks:['255,150,170','255,225,140','150,240,210','130,200,255','205,160,255'],rocket:['#ffd166','#6cc8ff'],shuttle:['#ffe6bf','#cfe6ff']},
+    samba67:{name:'桑巴67',pals:[
+      ['#2be884','#ffe03b','#48b4ff','#ffffff','#a8ffd0'],
+      ['#ffe03b','#2be884','#fff4b8','#48b4ff','#ffffff'],
+      ['#00d46a','#ffd000','#70c8ff','#fff9d6','#ffffff']],
+      dot:['#00df6c','#ffe03b','#38a8ff'],sparks:['62,255,148','255,224,59','72,180,255','255,252,224'],rocket:['#ffe03b','#2be884'],shuttle:['#ffe03b','#3eff94']}
   };
   var FW_PAL=FW_PAL_BASE.slice();
   var curThemeKey='mix';
@@ -1081,19 +1124,71 @@ body.nwface canvas#refl{opacity:.25}
     }
     addFlash(cx,cy,R*.65,pal[1]);
   }
+  /* —— 巴西 6-7 (Six-Seven) 粒子数字烟花：夜空绽放鎏金翠绿“6 7”并伴随轻幅天平晃动 —— */
+  var S67_PTS=null;
+  function build67Pts(){
+    if(S67_PTS) return S67_PTS;
+    var c=document.createElement('canvas'); c.width=320; c.height=160;
+    var g=c.getContext('2d');
+    g.clearRect(0,0,320,160);
+    g.textAlign='center'; g.textBaseline='middle';
+    g.font='900 124px "Bodoni Moda","Didot","Georgia","Times New Roman",serif';
+    g.fillStyle='#ffffff';
+    g.fillText('6', 92, 86);
+    g.fillText('7', 228, 86);
+    var img=g.getImageData(0,0,320,160).data, pts=[];
+    for(var y=4;y<156;y+=5){
+      for(var x=4;x<316;x+=5){
+        if(img[(y*320+x)*4+3]>120){
+          pts.push({u:(x-160)/160, v:(y-80)/80, side:x<160?0:1});
+        }
+      }
+    }
+    S67_PTS=pts;
+    return pts;
+  }
+  function burst67(cx,cy,scale){
+    scale=scale||1;
+    var pts=build67Pts();
+    var rx=Math.max(88,Math.min(W*0.36,165))*scale;
+    var ry=rx*0.52;
+    var c6=['#3eff94','#ffe44d','#b8ffda','#fff8cf'];
+    var c7=['#ffe03b','#48b4ff','#fff4b8','#3eff94'];
+    var list=[];
+    for(var i=0;i<pts.length;i++){
+      var q=pts[i];
+      var ang=Math.random()*6.283, sp=(1.4+Math.random()*4.2)*scale;
+      var colArr=q.side===0?c6:c7;
+      list.push({
+        x:cx, y:cy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
+        tx:cx+q.u*rx, ty:cy+q.v*ry,
+        col:colArr[i%colArr.length], r:Math.max(1.7,2.4*scale*(0.75+Math.random()*0.45)),
+        side:q.side, delay:2+Math.random()*6, age:0, hold:0, life:1, dec:0,
+        tw:Math.random()*6.28, ts:0.22+Math.random()*0.2, s67:true
+      });
+    }
+    faces.push({cx:cx,cy:cy,w:rx*2,h:ry*2,t:0,rel:false,pts:list,is67:true});
+    if(faces.length>2) faces.shift();
+    // 桑巴金绿星火外环
+    var pal=['#3eff94','#ffe03b','#48b4ff','#ffffff','#ffe894'];
+    addSparkRain(cx,cy,rx*0.85,pal,56);
+    addFlash(cx,cy,rx*0.55,'#ffe03b');
+  }
   function pickShape(){
     // 奶蛙烟花不自动绽放（只能点捧着的红心触发），自动烟花只有爱心/星星/圆环
     var r=Math.random();
     if(r<.28) return 'willow';
     if(r<.52) return 'star';
-    if(r<.76) return 'ring';
-    return 'heart';
+    if(r<.74) return 'ring';
+    if(r<.88) return 'heart';
+    return 's67';
   }
   function shapeBurst(shape,x,y,scale){
     sfxBoom(scale||1);
     if(shape==='nw') sfxLaugh(6,405,.26,.8);
     if(shape==='nw') burstNw(x,y,scale||1);
     else if(shape==='heart') burstHeart(x,y,scale||1);
+    else if(shape==='s67') burst67(x,y,scale||1);
     else if(shape==='willow') burstWillow(x,y,scale||1);
     else if(shape==='star') burstStar(x,y,scale||1);
     else burstRing(x,y,scale||1);
@@ -1373,8 +1468,9 @@ body.nwface canvas#refl{opacity:.25}
         }else{
           f.hold+=dt;
           var pull=1-Math.pow(0.76,dt);
+          var bobY=f.s67?(Math.sin(F.t*0.18+(f.side?Math.PI:0))*12):0;
           var tx2=f.tx+Math.sin(f.age*0.085+f.tw)*1.1;
-          var ty2=f.ty+Math.cos(f.age*0.07+f.tw)*1.1;
+          var ty2=f.ty+bobY+Math.cos(f.age*0.07+f.tw)*1.1;
           f.x+=(tx2-f.x)*pull; f.y+=(ty2-f.y)*pull;
         }
         f.tw+=f.ts*dt;
@@ -1404,10 +1500,10 @@ body.nwface canvas#refl{opacity:.25}
       fc.beginPath(); fc.arc(sp.x,sp.y,sr*2.8,0,6.283); fc.fill();
     }
 
-    // 城堡湖面实时烟花波纹倒影（精准限定在湖水区域，淡出在石栏露台之前）
+    // 城堡湖面实时烟花波纹倒影
     rc.clearRect(0,0,W,H);
     var lakeY=Math.round(H*(W<=H?0.73:0.76)), lakeH=Math.round(H*0.14);
-    if(lakeH>12 && (rockets.length || fparts.length)){
+    if(lakeH>12 && (rockets.length || fparts.length || faces.length)){
       var strips=20, srcSpan=Math.min(lakeY, H*0.42), sec=now*0.001;
       rc.save();
       for(var b=0;b<strips;b++){
@@ -1463,7 +1559,7 @@ body.nwface canvas#refl{opacity:.25}
     shapeBurst('star', W*.77, H*.24, .92);
     launchRocket({x:W*.28, ty:H*.32, shape:'willow', scale:.98, vy:-10.6*sc});
     later(function(){ if(token===seqToken && fwOn) launchRocket({x:W*.72, ty:H*.25, shape:pickShape(), vy:-10.0*sc}); }, 400);
-    later(function(){ if(token===seqToken && fwOn) launchRocket({x:W*.50, ty:H*.17, shape:pickShape(), vy:-11.4*sc}); }, 820);
+    later(function(){ if(token===seqToken && fwOn) launchRocket({x:W*.50, ty:H*.22, shape:'s67', scale:.92, vy:-11.2*sc}); }, 880);
     later(function(){ if(token===seqToken && fwOn) launchShuttle(); }, 1350);
     later(function(){ if(token===seqToken && fwOn && fparts.length===0 && rockets.length===0 && faces.length===0) finishFireworks(); },18000);
     kickFwLoop();
@@ -1834,7 +1930,7 @@ body.nwface canvas#refl{opacity:.25}
   }
 
   /* ============ 抽象模式 / 拖拽奶蛙 / 连击彩蛋 ============ */
-  var FUNKY_WORDS=['乡巴佬们新年快乐','全体乡巴佬起立','乡巴佬集合','2027 村里通网了','2027 暴富脱贫','绷不住了','哈哈哈哈','奶蛙出征','老板大气','已老实 求放过','666666','尊嘟假嘟','啊这…','让我康康','显眼包','主打一个水灵灵','笑死','你礼貌吗'];
+  var FUNKY_WORDS=['乡巴佬们新年快乐','SIX-SEVEN!! ⚖️','2026 → 2027 = 6-7 🇧🇷','全体乡巴佬起立','卡塞米罗同款 6-7 ⚽','乡巴佬集合','2027 村里通网了','2027 暴富脱贫','6 ↕ 7 拿捏','绷不住了','哈哈哈哈','奶蛙出征','老板大气','已老实 求放过','666666','显眼包','笑死'];
   var FUNKY_EMOJI=['🤣','😂','🤪','🤡','🐸','💥','🎉','✨','🤯','😎','🫠','🥳'];
   var FUNKY_THEMES=['rainbow','pink','ice','violet','gold','mix'];
   var funkyTimers=[], funkyThemeIdx=0, funkyPrevTheme='mix';
@@ -1926,7 +2022,7 @@ body.nwface canvas#refl{opacity:.25}
   (function(){
     var opts=document.getElementById('palOpts');
     if(!opts) return;
-    var keys=['mix','gold','pink','ice','violet','rainbow'];
+    var keys=['mix','gold','pink','ice','violet','rainbow','samba67'];
     for(var i=0;i<keys.length;i++){
       var th=FW_THEMES[keys[i]];
       var b=document.createElement('button');
@@ -1993,7 +2089,7 @@ body.nwface canvas#refl{opacity:.25}
     var mask=document.getElementById('wishMask'), winput=document.getElementById('wishInput');
     var chipsEl=document.getElementById('wishChips'), wbtn=document.getElementById('btnWish');
     var wrap=document.getElementById('wishGo'), wclose=document.getElementById('wishCancel');
-    var PRESETS=['乡巴佬们新年快乐','2027 全体暴富脱贫','各位乡巴佬平安顺遂','新的一年少加班多搞钱'];
+    var PRESETS=['乡巴佬们新年快乐','2027 全体暴富脱贫','2026→2027 天选 6-7','各位乡巴佬平安顺遂'];
     function openWish(){
       if(!mask) return;
       try{ var lw=localStorage.getItem('castle_wish'); if(lw && winput && !winput.value) winput.value=lw; }catch(err){}
@@ -2047,7 +2143,8 @@ body.nwface canvas#refl{opacity:.25}
       {b:'锦鲤签',w:'好事连连',p:'不用刻意求，小确幸和好消息会自己找上门。'},
       {b:'如愿签',w:'心想事成',p:'心里惦记的那件大事，今年会有漂亮结果。'},
       {b:'自在签',w:'清风拂面',p:'麻烦自动绕道，清闲和热爱各占一半。'},
-      {b:'满分签',w:'万事胜意',p:'比期待的好一点，比担心的顺很多。'}
+      {b:'满分签',w:'万事胜意',p:'比期待的好一点，比担心的顺很多。'},
+      {b:'67暗号签',w:'天选6-7',p:'2026 跨到 2027，左手好运右手暴富，平衡拿捏！'}
     ];
     var FORTUNES_FUNKY=[
       {b:'暴富签',w:'财运爆棚',p:'2027 老板大气、甲方秒过、钱包鼓到合不上！'},
@@ -2080,6 +2177,46 @@ body.nwface canvas#refl{opacity:.25}
     if(fAgain) fAgain.addEventListener('click',function(e){ e.stopPropagation(); drawFortune(); });
     if(fClose) fClose.addEventListener('click',function(e){ e.stopPropagation(); closeFortune(); });
     if(fMask) fMask.addEventListener('pointerdown',function(e){ if(e.target===fMask) closeFortune(); });
+
+
+    // 巴西 6-7 (Six-Seven · 2026→2027 天选彩蛋)
+    var mode67=false, timer67=0;
+    var btn67=document.getElementById('btn67');
+    var ornEl=document.querySelector('.orn');
+    function showBadge67(){
+      var b=document.createElement('div'); b.className='badge67';
+      b.innerHTML='<span class="b6">6</span><span class="sub">2026 ↕ 2027 · SIX-SEVEN</span><span class="b7">7</span>';
+      document.body.appendChild(b);
+      setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },1750);
+    }
+    function setMode67(on){
+      mode67=on;
+      document.body.classList.toggle('mode67',on);
+      if(btn67){ btn67.classList.toggle('s67-on',on); btn67.setAttribute('aria-pressed',on?'true':'false'); }
+      clearTimeout(timer67);
+      if(on){
+        applyTheme('samba67',false,false);
+        ensureExtraFw();
+        showBadge67();
+        sfxLaugh(7,400,.32,.15);
+        shapeBurst('s67', W*0.5, H*0.30, 1.06);
+        later(function(){ if(fwOn) launchRocket({x:W*0.24, ty:H*0.26, shape:'willow', scale:.95, col:'#3eff94'}); }, 260);
+        later(function(){ if(fwOn) launchRocket({x:W*0.76, ty:H*0.26, shape:'star', scale:.95, col:'#ffe03b'}); }, 480);
+        later(function(){ if(fwOn && mode67) shapeBurst('s67', W*(0.36+Math.random()*0.28), H*0.28, .96); }, 1850);
+        extendFw(6800);
+        var words67=['SIX-SEVEN!! ⚖️','2026 → 2027 = 6-7 🇧🇷','卡塞米罗同款 6-7 ⚽','6 ↕ 7 拿捏'];
+        for(var wi=0;wi<words67.length;wi++){
+          (function(idx){
+            setTimeout(function(){
+              spawnWord(W*(0.24+Math.random()*0.52), H*(0.34+Math.random()*0.24), words67[idx], .92);
+            }, 320 + idx*420);
+          })(wi);
+        }
+        timer67=setTimeout(function(){ setMode67(false); }, 7200);
+      }
+    }
+    if(btn67) btn67.addEventListener('click',function(e){ e.stopPropagation(); setMode67(!mode67); });
+    if(ornEl) ornEl.addEventListener('click',function(e){ e.stopPropagation(); setMode67(true); });
 
   })();
 
