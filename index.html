@@ -313,25 +313,22 @@ body.greet .title{filter:drop-shadow(0 3px 5px rgba(20,6,46,.55)) drop-shadow(0 
 .final-wish{color:rgba(255,248,238,.95);text-shadow:0 2px 12px rgba(4,8,24,.98),0 0 22px rgba(4,8,24,.88)}
 .replay{background:rgba(10,16,42,.74);border-color:rgba(248,228,190,.46);backdrop-filter:none;-webkit-backdrop-filter:none}
 
-/* ===== 轻触一键开启声画幕布（100% 解决微信 iOS/安卓音频静音限制） ===== */
-.entry-mask{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;
-  background:radial-gradient(72% 56% at 50% 48%,rgba(12,20,52,.42),rgba(5,9,26,.76));
-  transition:opacity .45s ease,visibility 0s linear .45s}
+/* ===== 轻触一键开启声画幕布（100% 解决微信 iOS/安卓音频静音限制，绝不与顶部 2027 重叠） ===== */
+body.pre-entry .count-wrap,body.pre-entry .tools,body.pre-entry .hint{opacity:0 !important;pointer-events:none !important}
+.entry-mask{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;padding-top:10vh;
+  background:radial-gradient(64% 48% at 50% 52%,rgba(10,16,44,.32),rgba(5,9,26,.58));
+  transition:opacity .4s ease,visibility 0s linear .4s}
 .entry-mask.gone{opacity:0;visibility:hidden;pointer-events:none}
-.entry-year{font-family:var(--num);font-weight:700;font-size:clamp(54px,16vw,96px);line-height:1;letter-spacing:.08em;text-indent:.08em;
-  background:linear-gradient(108deg,#fffdf6 0%,#ffe7b8 42%,#fff6e2 70%,#ffd496 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 20px rgba(4,8,24,.75)) drop-shadow(0 0 28px rgba(255,204,126,.42))}
-.entry-sub{font-family:var(--display);font-size:clamp(13px,3.6vw,17px);letter-spacing:.36em;text-indent:.36em;color:rgba(255,242,218,.88);text-shadow:0 2px 12px rgba(4,8,24,.9)}
-.entry-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:13px 32px;border-radius:999px;
-  border:1px solid rgba(255,240,206,.82);
+.entry-sub{font-family:var(--display);font-size:clamp(14px,3.8vw,18px);letter-spacing:.34em;text-indent:.34em;color:#fff4dc;text-shadow:0 2px 14px rgba(4,8,24,.95)}
+.entry-btn{margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:14px 34px;border-radius:999px;
+  border:1px solid rgba(255,244,214,.86);
   background:linear-gradient(135deg,#fae4b8 0%,#e5b672 100%);color:#1e140a;
   font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.22em;text-indent:.14em;cursor:pointer;
-  box-shadow:0 12px 34px rgba(240,188,108,.42),0 0 0 6px rgba(255,228,176,.14);
+  box-shadow:0 12px 34px rgba(240,188,108,.44),0 0 0 6px rgba(255,228,176,.16);
   animation:entryPulse 2.2s ease-in-out infinite;transition:transform .16s}
 .entry-btn:active{transform:scale(.95)}
 @keyframes entryPulse{0%,100%{box-shadow:0 12px 34px rgba(240,188,108,.40),0 0 0 4px rgba(255,228,176,.14)}50%{box-shadow:0 14px 40px rgba(240,188,108,.56),0 0 0 11px rgba(255,228,176,.06)}}
-.entry-tip{font-size:11.5px;letter-spacing:.2em;color:rgba(232,238,255,.68);text-shadow:0 1px 8px rgba(4,8,24,.9)}
+.entry-tip{font-size:11.5px;letter-spacing:.2em;color:rgba(240,244,255,.78);text-shadow:0 1px 10px rgba(4,8,24,.95)}
 
 /* 2027 岁首好运签弹窗 */
 .fortune-mask{position:fixed;inset:0;z-index:32;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -388,7 +385,7 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important}
 
 </style>
 </head>
-<body>
+<body class="pre-entry">
 <img src="assets/share_cover.jpg" alt="" width="300" height="300" style="position:absolute;left:-9999px;top:-9999px;width:300px;height:300px;opacity:0;pointer-events:none">
 <div id="app">
   <div class="world" id="world">
@@ -490,7 +487,6 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important}
 
   <!-- 一键开启声画幕布（微信端点击瞬间解锁 BGM + 烟花 + 奶龙爆笑） -->
   <div class="entry-mask" id="entryMask" role="dialog" aria-modal="true" aria-label="开启 2027 跨年烟花">
-    <div class="entry-year">2027</div>
     <div class="entry-sub">2026 ✦ 2027 · 星夜城堡跨年</div>
     <button class="entry-btn" id="entryBtn" type="button">✦ 点亮跨年烟花 ✦</button>
     <div class="entry-tip">建议调高音量 · 含背景音乐与烟花音效</div>
@@ -2249,6 +2245,7 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important}
     if(e && e.stopPropagation) e.stopPropagation();
     soundOn=true;
     try{ localStorage.setItem('castle_sound','1'); }catch(err){}
+    document.body.classList.remove('pre-entry');
     if(entryMask) entryMask.classList.add('gone');
     unlockSnd();
     ensureAudio();
@@ -2257,7 +2254,6 @@ body.mode67 .hero-img{animation:cuddle .46s ease-in-out infinite !important}
   }
   if(entryBtn) entryBtn.addEventListener('click',enterExperience);
   if(entryMask) entryMask.addEventListener('click',enterExperience);
-  // 兼容 ?autostart=1（用于自动预览测试）
   if(qs.get('autostart')==='1') enterExperience();
 })();
 </script>
